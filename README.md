@@ -11,6 +11,7 @@ So most of the work happens in the open, lifting the tools people already build 
 - **[Microsoft Agent Governance Toolkit](https://github.com/microsoft/agent-governance-toolkit)** — [merged prompt-injection defense rules](https://github.com/microsoft/agent-governance-toolkit/pull/3069)
 - **[UK AI Safety Institute · Inspect](https://github.com/UKGovernmentBEIS/inspect_ai)** — [merged a concurrent subset-reader for eval logs](https://github.com/UKGovernmentBEIS/inspect_ai/pull/4183) (cuts partial reads from seconds to milliseconds)
 - **[OpenTelemetry GenAI](https://github.com/open-telemetry/opentelemetry-python-genai)** — [merged vendor-neutral agent telemetry](https://github.com/open-telemetry/opentelemetry-python-genai/pull/111), shipped in the project's first release (`1.0b0`)
+- **[OpenTelemetry GenAI semantic conventions](https://github.com/open-telemetry/semantic-conventions-genai)** — [5 merged changes](https://github.com/open-telemetry/semantic-conventions-genai/pulls?q=is%3Apr+author%3AAgentGymLeader+is%3Amerged), two of them to the normative spec text
 - **[Meta Faiss](https://github.com/facebookresearch/faiss)** — [merged search-index hardening](https://github.com/facebookresearch/faiss/pull/5312)
 - **[MongoDB](https://github.com/mongodb/mongo-python-driver)** — [merged a bounds check in the BSON C extension](https://github.com/mongodb/mongo-python-driver/pull/2872) (the official Python driver)
 
@@ -20,7 +21,7 @@ So most of the work happens in the open, lifting the tools people already build 
 
 ## 🔭 The through-line
 
-It all points at one project: **PENSO**, an operating system for AI organizations built on *governance by structure* — permission models, separation of execution and audit, and decision records implemented as constraints the system can't bypass, not policy PDFs bolted on afterward. Same idea as the gym: a team earns real autonomy *because* the structure around it is sound. More at [governances.ai](https://governances.ai).
+It all points at one project: **PENSO**, an operating system for AI organizations built on *governance by structure*. The rules live in how the system is built, not in policy PDFs bolted on afterward. Same idea as the gym: a team earns real autonomy *because* the structure around it is sound. More at [governances.ai](https://governances.ai).
 
 ---
 
@@ -29,22 +30,16 @@ It all points at one project: **PENSO**, an operating system for AI organization
 Beyond the headline merges, I work the semantic-convention layer that defines how agent runtimes get described — kept implementation-neutral, with producer-owned context left out of scope:
 
 - **[litellm](https://github.com/BerriAI/litellm)** (LLM gateway, ~50k★) — [merged PRs »](https://github.com/BerriAI/litellm/pulls?q=is%3Apr+author%3AAgentGymLeader+is%3Amerged)
-- **Agent execution-record proposals** — review input on keeping the normative contract in the spec itself, rather than in any single reference implementation, so independent implementations interoperate on equal footing
 - **[`otel-agent-evidence-sample`](https://github.com/AgentGymLeader/otel-agent-evidence-sample)** — a small reference for the opaque `correlation_id` evidence-linking pattern (MIT)
 
 ---
 
 ## 🔒 Security hardening (selected)
 
-Memory-safety, injection, and trust-boundary fixes proposed into ML / data-infra OSS —
-AI-assisted discovery, human-verified before submission. Status shown honestly; most are
-under maintainer review.
+Memory-safety fixes merged into ML / data-infra OSS.
 
-- **[MongoDB BSON driver](https://github.com/mongodb/mongo-python-driver/pull/2872)** — bounds check for an out-of-range embedded-document length in the BSON C-extension raw-batch path · **merged**
-- **[Faiss](https://github.com/facebookresearch/faiss/pull/5313)** — guard against integer overflow in index-deserialization size checks · *under review*
-- **[AWS SageMaker Python SDK](https://github.com/aws/sagemaker-python-sdk/pull/5947)** — use the caller's extract_path (not CWD) as the tar-extraction containment base · *under review*
-- **[LlamaIndex](https://github.com/run-llama/llama_index/pull/21962)** — fix SQL injection in the MariaDB / DB2 vector stores (sibling of CVE-2025-1793) · *under review*
-- **[Feast](https://github.com/feast-dev/feast/pull/6512)** — warn operators when the registry server starts with authentication disabled · *under review*
+- **[MongoDB BSON driver](https://github.com/mongodb/mongo-python-driver/pull/2872)**: bounds check for an out-of-range embedded-document length in the BSON C-extension raw-batch path · **merged**
+- **[Faiss](https://github.com/facebookresearch/faiss/pull/5313)**: guard against integer overflow in index-deserialization size checks · **merged** (via Meta's internal import)
 
 Method: a cross-model find → verify → fix loop (Claude + Codex), every finding adversarially
 checked before a PR is opened — no exploit code, regression test where the project's suite allows.
