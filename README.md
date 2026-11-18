@@ -10,8 +10,10 @@ So most of the work happens in the open, lifting the tools people already build 
 
 - **[Microsoft Agent Governance Toolkit](https://github.com/microsoft/agent-governance-toolkit)** — [merged prompt-injection defense rules](https://github.com/microsoft/agent-governance-toolkit/pull/3069)
 - **[UK AI Safety Institute · Inspect](https://github.com/UKGovernmentBEIS/inspect_ai)** — [merged a concurrent subset-reader for eval logs](https://github.com/UKGovernmentBEIS/inspect_ai/pull/4183) (cuts partial reads from seconds to milliseconds)
-- **[OpenTelemetry GenAI](https://github.com/open-telemetry/opentelemetry-python-genai)** — [merged vendor-neutral agent telemetry](https://github.com/open-telemetry/opentelemetry-python-genai/pull/111), shipped in the project's first release (`1.0b0`)
-- **[OpenTelemetry GenAI semantic conventions](https://github.com/open-telemetry/semantic-conventions-genai)** — [5 merged changes](https://github.com/open-telemetry/semantic-conventions-genai/pulls?q=is%3Apr+author%3AAgentGymLeader+is%3Amerged), two of them to the normative spec text
+- **[OpenTelemetry](https://github.com/open-telemetry)** — org member since November 2026; most of my work is in the GenAI SIG
+  - **[Python GenAI instrumentation](https://github.com/open-telemetry/opentelemetry-python-genai)**: [vendor-neutral agent telemetry](https://github.com/open-telemetry/opentelemetry-python-genai/pull/111) that shipped in the first release (`1.0b0`), plus [6 more merged PRs](https://github.com/open-telemetry/opentelemetry-python-genai/pulls?q=is%3Apr+author%3AAgentGymLeader+is%3Amerged)
+  - **[GenAI semantic conventions](https://github.com/open-telemetry/semantic-conventions-genai)**: [6 merged changes](https://github.com/open-telemetry/semantic-conventions-genai/pulls?q=is%3Apr+author%3AAgentGymLeader+is%3Amerged), including edits to the normative spec text
+  - **[Semantic conventions conformance suite](https://github.com/open-telemetry/semantic-conventions-conformance)**: [2 merged PRs](https://github.com/open-telemetry/semantic-conventions-conformance/pulls?q=is%3Apr+author%3AAgentGymLeader+is%3Amerged)
 - **[Meta Faiss](https://github.com/facebookresearch/faiss)** — [merged search-index hardening](https://github.com/facebookresearch/faiss/pull/5312)
 - **[MongoDB](https://github.com/mongodb/mongo-python-driver)** — [merged a bounds check in the BSON C extension](https://github.com/mongodb/mongo-python-driver/pull/2872) (the official Python driver)
 
