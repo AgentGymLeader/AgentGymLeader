@@ -23,12 +23,6 @@ So most of the work happens in the open, lifting the tools people already build 
 
 ---
 
-## 🔭 The through-line
-
-It all points at one project: **PENSO**, an operating system for AI organizations built on *governance by structure*. The rules live in how the system is built, not in policy PDFs bolted on afterward. Same idea as the gym: a team earns real autonomy *because* the structure around it is sound. More at [governances.ai](https://governances.ai).
-
----
-
 ## 🤝 More open source & standards
 
 Beyond the headline merges, I work the semantic-convention layer that defines how agent runtimes get described — kept implementation-neutral, with producer-owned context left out of scope:
